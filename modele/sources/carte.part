@@ -1,0 +1,19 @@
+partdown 3
+part "Carte D1 Mini ESP32" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f5f8b"
+  bought
+  designation "D1 Mini ESP32"
+  mass 10 g
+  // rough: cotes données par un vendeur : 39 x 31,5 mm.
+  sketch plan on xy(101.5 mm) { circuit = rect(31.5 mm, 39 mm, center: [33 mm, 27.3 mm], corner: 1 mm) }
+  circuit = extrude(plan, 1.6 mm)
+  sketch module_plan on circuit.top { module = rect(18 mm, 25 mm, center: [33 mm, 22 mm]) }
+  module = extrude(module_plan, 3 mm)
+  sketch usb_plan on circuit.top { usb = rect(8 mm, 6 mm, center: [33 mm, 44.2 mm]) }
+  usb = extrude(usb_plan, 3 mm)
+  color module.top "#c9ccd1"
+  color usb.top "#c9ccd1"
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Visière" {
+  material "PLA"
+  color "#46337f"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param avance = 32 mm in 20..40 mm "Avancée"
+  // L'arche de la visière, debout sur sa face arrière.
+  sketch profil on xz(51.6 mm) { arche = path([-30 mm, 93.8 mm], arc([54 mm, 93.8 mm], through: [12 mm, 101.4 mm]), line([54 mm, 97.4 mm]), arc([-30 mm, 97.4 mm], through: [12 mm, 105 mm])) }
+  arche = extrude(profil, avance)
+  // Le bord avant arrondi, comme une vraie casquette.
+  let bout = -51.6 mm - avance
+  sketch contour on xy(80 mm) { bord = path([-30 mm, -51.6 mm], line([54 mm, -51.6 mm]), line([54 mm, -57 mm]), spline([[45 mm, bout + 9 mm], [28 mm, bout + 1.4 mm], [12 mm, bout], [-4 mm, bout + 1.4 mm], [-21 mm, bout + 9 mm], [-30 mm, -57 mm]])) }
+  arrondi = cut(contour, outside: true)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Imprimée debout sur sa face arrière, sans support.
+  frame print_bed = place(origin: [12 mm, -51.6 mm, 99 mm], z: [0, 1, 0])
+}

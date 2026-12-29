@@ -1,0 +1,17 @@
+partdown 3
+part "Yeux et sourire" {
+  material "PLA"
+  color "#7dffd8"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Une plaque collée derrière la vitre.
+  sketch plan on xz(43 mm) { plaque = rect(66 mm, 44 mm, center: [0, 45.5 mm], corner: 8 mm) }
+  plaque = extrude(plan, 1.6 mm)
+  // Les yeux et le sourire, qui traversent la vitre.
+  sketch plan_traits on xz(44.6 mm) { traits = stroke([-29 mm, 53 mm], arc([-13 mm, 53 mm], through: [-21 mm, 61 mm]), width: 5 mm) + stroke([13 mm, 53 mm], arc([29 mm, 53 mm], through: [21 mm, 61 mm]), width: 5 mm) + stroke([-16 mm, 39 mm], arc([16 mm, 39 mm], through: [0, 30 mm]), width: 5 mm) }
+  traits = extrude(plan_traits, 3 mm)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Face posée sur le plateau de l'imprimante.
+  frame print_bed = place(plaque.back, at: [0, 0])
+}

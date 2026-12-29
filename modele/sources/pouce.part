@@ -1,0 +1,27 @@
+partdown 3
+part "Pouce J'aime" {
+  material "PLA"
+  color "#7dffd8"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param epaisseur = 14 mm in 10..14 mm "Épaisseur"
+  // Une manchette, une paume, quatre doigts repliés et le pouce levé.
+  // Le bas descend jusqu'au sol de la boîte, caché par le bord de la fenêtre.
+  let sol = 10 mm
+  sketch plan_main on xz(6 mm) {
+    manche = rect(13 mm, 42 mm, center: [-17.5 mm, 23.4 mm], corner: [0, 2 mm, 2 mm, 2 mm])
+    paume = rect(24 mm, 37 mm, center: [-1 mm, 20.9 mm], corner: [0, 0, 2 mm, 2 mm])
+    socle = rect(18 mm, 12 mm, center: [6 mm, 8.4 mm])
+    doigts = slot(from: [4 mm, sol + 5 mm], to: [17 mm, sol + 5 mm], width: 8 mm) + slot(from: [4 mm, sol + 12.2 mm], to: [19 mm, sol + 12.2 mm], width: 8 mm) + slot(from: [4 mm, sol + 19.4 mm], to: [19.5 mm, sol + 19.4 mm], width: 8 mm) + slot(from: [4 mm, sol + 26.6 mm], to: [18 mm, sol + 26.6 mm], width: 8 mm)
+    pouce = polygon([[-11 mm, sol + 14 mm], [-11 mm, sol + 29 mm], [-3 mm, sol + 38 mm], [-1.5 mm, sol + 51 mm], [5.5 mm, sol + 52.5 mm], [10.5 mm, sol + 47 mm], [9.5 mm, sol + 36 mm], [8 mm, sol + 29 mm], [8 mm, sol + 14 mm]], corner: [1 mm, 3 mm, 5 mm, 2.5 mm, 3 mm, 3 mm, 5 mm, 1 mm, 1 mm])
+    main = manche + paume + socle + doigts + pouce
+  }
+  main = extrude(plan_main, epaisseur)
+  // Les sillons entre les doigts, le contour de la paume et la manchette.
+  sketch plan_sillons on main.front { sillons = repeat(slot(from: [1 mm, sol + 8.6 mm], to: [28 mm, sol + 8.6 mm], width: 1.4 mm), at: [[0, 0], [0, 7.2 mm], [0, 14.4 mm]]) + slot(from: [1 mm, sol + 1.5 mm], to: [1 mm, sol + 28 mm], width: 1.4 mm) + slot(from: [-11.5 mm, 0], to: [-11.5 mm, sol + 40 mm], width: 1.4 mm) }
+  sillons = cut(plan_sillons, depth: 1.2 mm)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Face posée sur le plateau de l'imprimante.
+  frame print_bed = place(main.start, at: [0, 0])
+}

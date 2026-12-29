@@ -1,0 +1,15 @@
+partdown 3
+part "Badge" {
+  material "PLA"
+  color "#ffc93d"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Un jeton rond. La coche est percée et laisse voir le violet.
+  sketch plan on xy { rond = circle(d: 22 mm)
+    coche = stroke([[-5.4 mm, 0.4 mm], [-1.4 mm, -3.8 mm], [5.8 mm, 4.2 mm]], width: 2.8 mm)
+    jeton = rond - coche }
+  jeton = extrude(plan, 3.6 mm)
+  bord = chamfer(edges(jeton.top, jeton.sides), 0.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(jeton.bottom, at: [0, 0])
+}

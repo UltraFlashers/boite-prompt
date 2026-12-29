@@ -1,0 +1,30 @@
+partdown 3
+part "Coffre au trésor" {
+  material "PLA"
+  color "#6a51b8"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Le bas sert de pied, le même pour les trois objets : 39 x 14 mm.
+  sketch plan on xz(6 mm) { caisse = rect(39 mm, 30.6 mm, center: [-4.5 mm, 17.7 mm], corner: 1 mm) }
+  caisse = extrude(plan, 14 mm)
+  // Le couvercle ouvert, dressé derrière.
+  sketch plan_couvercle on xz(6 mm) { couvercle = path([-24 mm, 30 mm], line([15 mm, 30 mm]), line([15 mm, 47 mm]), arc([-24 mm, 47 mm], through: [-4.5 mm, 58 mm])) }
+  couvercle = extrude(plan_couvercle, 3.4 mm)
+  // Le creux du couvercle, puis ses deux ferrures.
+  sketch plan_creux on couvercle.end { creux = path([-21 mm, 36 mm], line([12 mm, 36 mm]), line([12 mm, 46 mm]), arc([-21 mm, 46 mm], through: [-4.5 mm, 55 mm])) - rect(3.4 mm, 30 mm, center: [-15.5 mm, 45 mm]) - rect(3.4 mm, 30 mm, center: [6.5 mm, 45 mm]) }
+  creux = cut(plan_creux, depth: 1.2 mm)
+  // La place du trésor, ouverte en haut.
+  // why: 8.6 mm laissent 0.3 mm de jeu de chaque côté.
+  sketch plan_place on xy(33 mm) { place_tresor = rect(33.6 mm, 8.6 mm, center: [-4.5 mm, -13.7 mm]) }
+  place_tresor = cut(plan_place, depth: 21 mm)
+  // Les planches et les deux ferrures de la caisse.
+  sketch plan_planches on caisse.end { planches = (rect(45 mm, 1.2 mm, center: [-4.5 mm, 18 mm]) + rect(45 mm, 1.2 mm, center: [-4.5 mm, 25.5 mm])) - rect(4.4 mm, 40 mm, center: [-15.5 mm, 20 mm]) - rect(4.4 mm, 40 mm, center: [6.5 mm, 20 mm]) - rect(12 mm, 40 mm, center: [-4.5 mm, 20 mm]) + rect(1 mm, 24 mm, center: [-17.9 mm, 22 mm]) + rect(1 mm, 24 mm, center: [-13.1 mm, 22 mm]) + rect(1 mm, 24 mm, center: [4.1 mm, 22 mm]) + rect(1 mm, 24 mm, center: [8.9 mm, 22 mm]) }
+  planches = cut(plan_planches, depth: 0.8 mm)
+  // Une découpe en forme de serrure : on y voit l'or.
+  sketch plan_serrure on caisse.end { serrure = circle(d: 5 mm, center: [-4.5 mm, 26 mm]) + polygon([[-5.7 mm, 25 mm], [-3.3 mm, 25 mm], [-2.5 mm, 17.5 mm], [-6.5 mm, 17.5 mm]]) }
+  serrure = cut(plan_serrure, depth: 4 mm)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Debout sur son pied pour l'impression.
+  frame print_bed = place(caisse.bottom, at: [0, 0])
+}

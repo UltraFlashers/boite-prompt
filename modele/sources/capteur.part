@@ -1,0 +1,17 @@
+partdown 3
+part "Capteur VEML7700" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#7a3fa0"
+  bought
+  designation "VEML7700, module I2C"
+  mass 2 g
+  // rough: carte de 17 x 17 mm. La place de la puce est lue sur une image.
+  // Les broches vont vers l'arrière, et la carte bute à l'avant.
+  sketch plan on xy(121.8 mm) { circuit = rect(17 mm, 17 mm, center: [0, -1.2 mm], corner: 1.5 mm) - circle(d: 2.5 mm, center: [-5.7 mm, -6.6 mm]) - circle(d: 2.5 mm, center: [5.7 mm, -6.6 mm]) }
+  circuit = extrude(plan, 1.6 mm)
+  sketch puce_plan on circuit.top { puce = rect(3 mm, 6.8 mm, center: [0.6 mm, -0.2 mm]) }
+  puce = extrude(puce_plan, 2.4 mm)
+  color puce.top "#f4f1ea"
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

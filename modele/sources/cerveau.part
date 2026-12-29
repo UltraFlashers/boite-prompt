@@ -1,0 +1,35 @@
+partdown 3
+part "Cerveau" {
+  material "PLA"
+  color "#ff8fb3"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Le pied, le même pour les trois objets : 39 x 14 mm. Il se glisse dans le cadre.
+  sketch plan_pied on xz(6 mm) { pied = rect(39 mm, 9 mm, center: [-4.5 mm, 6.9 mm], corner: 1 mm) }
+  pied = extrude(plan_pied, 14 mm)
+  // Le tronc et le cervelet.
+  sketch plan_tronc on xz(6 mm) { tronc = round(polygon([[-9 mm, 9 mm], [3 mm, 9 mm], [4 mm, 34 mm], [-7 mm, 34 mm]]) + circle(d: 17 mm, center: [8.5 mm, 27.5 mm]), 2 mm) }
+  tronc = extrude(plan_tronc, 11 mm)
+  // Le cerveau, vu de côté, avec son contour bosselé.
+  sketch plan_cerveau on xz(6 mm) { cerveau = round(ellipse(38 mm, 24 mm, center: [-5 mm, 41 mm]) + circle(d: 16 mm, center: [10.5 mm, 40.5 mm]) + circle(d: 17 mm, center: [8.1 mm, 45.5 mm]) + circle(d: 17 mm, center: [1.8 mm, 49.0 mm]) + circle(d: 17 mm, center: [-6.6 mm, 49.9 mm]) + circle(d: 17 mm, center: [-14.5 mm, 48.0 mm]) + circle(d: 17 mm, center: [-19.6 mm, 43.7 mm]) + circle(d: 16 mm, center: [-20.2 mm, 38.5 mm]) + circle(d: 14 mm, center: [-16.1 mm, 33.9 mm]), 2 mm) }
+  cerveau = extrude(plan_cerveau, 14 mm)
+  bombe = fillet(edges(cerveau.end, cerveau.sides), 3 mm)
+  // Les plis du cerveau.
+  sketch plan_plis on cerveau.end {
+    central = stroke([-6 mm, 54.5 mm], spline([[-3 mm, 49 mm], [-7 mm, 44 mm], [-3 mm, 39.5 mm]]), width: 1.8 mm)
+    avant = stroke([-24 mm, 45 mm], spline([[-19.5 mm, 47.5 mm], [-15.5 mm, 44.5 mm], [-17 mm, 40 mm], [-13 mm, 37.5 mm]]), width: 1.8 mm)
+    haut = stroke([-14.5 mm, 54 mm], spline([[-13 mm, 50.5 mm], [-10.5 mm, 49 mm]]), width: 1.8 mm)
+    arriere = stroke([14.5 mm, 46 mm], spline([[9.5 mm, 48 mm], [5.5 mm, 45 mm], [7 mm, 41 mm], [2.5 mm, 39.5 mm]]), width: 1.8 mm)
+    dessus = stroke([5.5 mm, 54 mm], spline([[4 mm, 51.5 mm], [1.5 mm, 50 mm]]), width: 1.8 mm)
+    temporal = stroke([-23 mm, 36 mm], spline([[-16 mm, 33.5 mm], [-8 mm, 35.5 mm], [1 mm, 34.5 mm], [11 mm, 37.5 mm]]), width: 1.8 mm)
+    plis = central + avant + haut + arriere + dessus + temporal
+  }
+  plis = cut(plan_plis, depth: 1.8 mm)
+  // Les stries du cervelet.
+  sketch plan_stries on tronc.end { stries = stroke([5 mm, 26.5 mm], arc([16.5 mm, 28 mm], through: [11 mm, 25.6 mm]), width: 1.2 mm) + stroke([6 mm, 22.8 mm], arc([15 mm, 24.2 mm], through: [10.8 mm, 22.2 mm]), width: 1.2 mm) }
+  stries = cut(plan_stries, depth: 1.2 mm)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Posé sur le dos pour l'impression.
+  frame print_bed = place(pied.start, at: [0, 0])
+}

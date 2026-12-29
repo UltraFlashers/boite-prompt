@@ -1,0 +1,17 @@
+partdown 3
+part "Trésor" {
+  material "PLA"
+  color "#ffc433"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Un tas de pièces d'or, posé dans le coffre sans colle.
+  sketch plan on xz(9.7 mm) { tas = rect(33 mm, 24.2 mm, center: [-4.5 mm, 24.6 mm]) + circle(d: 9 mm, center: [-17 mm, 37 mm]) + circle(d: 10 mm, center: [-9.5 mm, 39.5 mm]) + circle(d: 11 mm, center: [-1 mm, 41 mm]) + circle(d: 10 mm, center: [7.5 mm, 39 mm]) }
+  tas = extrude(plan, 8 mm)
+  // Le bord de chaque pièce, en creux.
+  sketch plan_bords on tas.end { bords = (circle(d: 7 mm, center: [-17 mm, 37 mm]) - circle(d: 5 mm, center: [-17 mm, 37 mm])) + (circle(d: 8 mm, center: [-9.5 mm, 39.5 mm]) - circle(d: 6 mm, center: [-9.5 mm, 39.5 mm])) + (circle(d: 9 mm, center: [-1 mm, 41 mm]) - circle(d: 7 mm, center: [-1 mm, 41 mm])) + (circle(d: 8 mm, center: [7.5 mm, 39 mm]) - circle(d: 6 mm, center: [7.5 mm, 39 mm])) }
+  bords = cut(plan_bords, depth: 0.9 mm)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Posé sur le dos pour l'impression.
+  frame print_bed = place(tas.start, at: [0, 0])
+}

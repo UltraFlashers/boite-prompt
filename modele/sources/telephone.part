@@ -1,0 +1,20 @@
+partdown 3
+part "Téléphone (exemple)" {
+  material "Verre et aluminium" (density: 1900 kg/m3)
+  color "#8b93a1"
+  bought
+  designation ""
+  // Un exemple courant : change les tailles pour essayer le tien.
+  param largeur = 75 mm in 64..82 mm "Largeur du téléphone"
+  param longueur = 155 mm in 130..172 mm "Longueur du téléphone"
+  param epaisseur = 8 mm in 6..13 mm "Épaisseur"
+  mass 190 g
+  sketch plan on xy(129 mm) { contour = rect(longueur, largeur, corner: 10 mm) }
+  corps = extrude(plan, epaisseur)
+  adouci = fillet(edges(corps.top, corps.sides), 1.5 mm)
+  // L'écran est dessous, le bloc photo dessus.
+  sketch plan_photo on corps.top { bloc = rect(30 mm, 30 mm, center: [21 mm - longueur / 2, 17 mm], corner: 8 mm) }
+  photo = extrude(plan_photo, 1.7 mm)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

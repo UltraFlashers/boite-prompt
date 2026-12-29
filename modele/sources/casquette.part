@@ -1,0 +1,85 @@
+partdown 3
+part "Casquette" {
+  material "PLA"
+  color "#6a51b8"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // rough: les cartes varient, à mesurer sur les tiennes.
+  param carte_capteur = 17 mm in 12..24 mm "Largeur de la carte du capteur"
+  param carte_esp = 31.5 mm in 25..32 mm "Largeur de la carte ESP32"
+  param puits = 10 mm in 6..10 mm "Trou de lumière"
+  // Le bas de la casquette, qui coiffe la tête.
+  sketch plan on xy(93 mm) { contour = rect(130 mm, 106 mm, corner: 13 mm) }
+  tour = extrude(plan, 5 mm)
+  // La calotte bombée. Elle finit à plat pour porter n'importe quel téléphone.
+  // why: sa pente reste assez raide pour s'imprimer à l'envers sans support.
+  sketch galbe_a on xy(98 mm) { contour = rect(130 mm, 106 mm, corner: 13 mm) }
+  sketch galbe_b on xy(108 mm) { contour = rect(127.6 mm, 103.6 mm, corner: 14 mm) }
+  sketch galbe_c on xy(118 mm) { contour = rect(120 mm, 96 mm, corner: 16 mm) }
+  sketch galbe_d on xy(128 mm) { contour = rect(105.2 mm, 81.2 mm, corner: 18 mm) }
+  calotte = loft([galbe_a, galbe_b, galbe_c, galbe_d])
+  // La jupe qui coiffe la tête, puis le creux de l'électronique.
+  sketch plan_jupe on xy(100 mm) { jupe = rect(124.6 mm, 100.6 mm, corner: 10.3 mm) }
+  jupe = cut(plan_jupe, depth: 8 mm)
+  sketch creux_a on xy(99 mm) { creux = rect(118 mm, 94 mm, corner: 8 mm) }
+  sketch creux_b on xy(108 mm) { creux = rect(118 mm, 94 mm, corner: 9 mm) }
+  sketch creux_c on xy(118 mm) { creux = rect(111.4 mm, 87.4 mm, corner: 12 mm) }
+  sketch creux_d on xy(125.2 mm) { creux = rect(101 mm, 77 mm, corner: 14 mm) }
+  creux = cut(loft: [creux_a, creux_b, creux_c, creux_d])
+  // Le trou de lumière du capteur, au centre, et deux guides pour sa carte.
+  sketch plan_puits on xy(128 mm) { trou = circle(d: puits) }
+  trou_lumiere = cut(plan_puits, depth: 5 mm)
+  sketch plan_guides on xy(119.5 mm) { guides = rect(2 mm, 18 mm, center: [-carte_capteur / 2 - 1.3 mm, 0]) + rect(2 mm, 18 mm, center: [carte_capteur / 2 + 1.3 mm, 0]) + rect(carte_capteur + 4 mm, 1.6 mm, center: [0, -10.5 mm]) }
+  guides = extrude(plan_guides, 7 mm)
+  // Deux plots où se visse le servo, reliés par une cloison.
+  sketch plan_plots on xy(90.6 mm) { plots = rect(4.8 mm, 9 mm, center: [-32.7 mm, -19 mm]) + rect(4.8 mm, 9 mm, center: [-4.3 mm, -19 mm]) }
+  plots = extrude(plan_plots, 36 mm)
+  sketch plan_cloison on xy(107 mm) { cloison = rect(30 mm, 4 mm, center: [-18.5 mm, -19 mm]) }
+  cloison = extrude(plan_cloison, 19.6 mm)
+  sketch plan_vis_servo on xy(99.6 mm) { trous = circle(d: 1.6 mm, center: [-32.6 mm, -19 mm]) + circle(d: 1.6 mm, center: [-4.4 mm, -19 mm]) }
+  vis_servo = cut(plan_vis_servo, depth: 10 mm)
+  // Deux rails où glisse la carte ESP32, prise USB vers l'arrière.
+  let centre = 33 mm
+  sketch plan_rail_g on xz(-9 mm) { rail = rect(4 mm, 27.9 mm, center: [centre - carte_esp / 2 - 1.1 mm, 112.65 mm]) }
+  rail_gauche = extrude(plan_rail_g, 31 mm, down: true)
+  // why: le rail droit est coupé en biais, sinon il perce l'arrondi de la calotte.
+  sketch plan_rail_d on yz(centre + carte_esp / 2 - 0.9 mm) { rail = polygon([[9 mm, 98.7 mm], [40 mm, 98.7 mm], [40 mm, 115 mm], [29 mm, 126 mm], [9 mm, 126 mm]]) }
+  rail_droit = extrude(plan_rail_d, 4 mm)
+  sketch plan_rainure on xz(-9 mm) { rainure = rect(carte_esp + 0.6 mm, 2.2 mm, center: [centre, 102.3 mm]) }
+  rainure = cut(plan_rainure, depth: 38 mm)
+  // Le passage de la prise USB.
+  sketch plan_usb on xz(-45 mm) { prise = rect(13 mm, 7.6 mm, center: [centre, 104.2 mm], corner: 1.5 mm) }
+  prise_usb = cut(plan_usb, depth: 10 mm)
+  // Une vis M4 au milieu de chaque côté, sous la couture.
+  sketch plan_vis on yz { trou = circle(d: 4.4 mm, center: [0, 97 mm]) }
+  trous_vis = cut(plan_vis)
+  // La fente de la tirelire, pour les pièces et les billets pliés.
+  // why: 39 mm laissent passer un billet de 20 euros plié en deux, large de 36 mm.
+  // why: un conduit mène l'argent au fond, loin de l'électronique.
+  param fente_large = 5 mm in 3..5 mm "Largeur de la fente"
+  sketch plan_conduit on xy(93 mm) { conduit = rect(42.6 mm, 8.6 mm, center: [-32.1 mm, 13 mm], corner: 1 mm) }
+  conduit = extrude(plan_conduit, 25 mm)
+  sketch plan_conduit_haut on xy(117 mm) { conduit = rect(42.4 mm, 8.6 mm, center: [-32 mm, 13 mm], corner: 1 mm) }
+  conduit_haut = extrude(plan_conduit_haut, 9 mm)
+  sketch plan_fente on xy(128 mm) { fente = rect(39 mm, fente_large, center: [-32.1 mm, 13 mm], corner: 1.6 mm) }
+  fente = cut(plan_fente, depth: 36 mm)
+  // Les coutures, comme sur une vraie casquette.
+  sketch couture_long on yz { avant = stroke([-53 mm, 98 mm], arc([-40.6 mm, 128 mm], through: [-49.77 mm, 114.23 mm]), width: 1.6 mm)
+    coutures = avant + mirror(avant, across: y) }
+  coutures_long = cut(couture_long, depth: 1.2 mm, both: true)
+  sketch couture_large on xz { droite = stroke([65 mm, 98 mm], arc([52.6 mm, 128 mm], through: [61.77 mm, 114.23 mm]), width: 1.6 mm)
+    coutures = droite + mirror(droite, across: y) }
+  coutures_large = cut(couture_large, depth: 1.2 mm, both: true)
+  // L'encoche où se colle la visière.
+  sketch plan_encoche on xz(56.5 mm) { encoche = path([-30.2 mm, 93.6 mm], arc([54.2 mm, 93.6 mm], through: [12 mm, 101.2 mm]), line([54.2 mm, 97.6 mm]), arc([-30.2 mm, 97.6 mm], through: [12 mm, 105.2 mm])) }
+  encoche = cut(plan_encoche, depth: 5 mm)
+  // Le logement plat du badge.
+  frame appui_badge = place(origin: [22 mm, -46.75 mm, 116.5 mm], z: [0, -0.89, 0.455], x: [1, 0, 0])
+  frame devant_badge = place(origin: [22 mm, -53.87 mm, 120.14 mm], z: [0, -0.89, 0.455], x: [1, 0, 0])
+  sketch plan_badge on devant_badge { rond = circle(d: 22.4 mm) }
+  logement_badge = cut(plan_badge, depth: 8 mm)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Face posée sur le plateau de l'imprimante.
+  frame print_bed = place(calotte.end, at: [0, 0])
+}

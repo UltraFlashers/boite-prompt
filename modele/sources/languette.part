@@ -1,0 +1,23 @@
+partdown 3
+part "Languette du loquet" {
+  material "PLA"
+  color "#7dffd8"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param souplesse = 1.4 mm in 1.2..1.8 mm "Épaisseur de la lame à sa base"
+  // Le profil : un pied collé au visage, une lame droite, puis un bec en pente.
+  // why: la lame s'affine vers le bec, donc elle plie sans se marquer à la base.
+  // why: imprimée sur le côté, elle plie dans le sens de ses couches.
+  sketch profil on yz(-38.8 mm) {
+    pied = rect(1.6 mm, 20 mm, center: [-43.8 mm, 64 mm])
+    lame = polygon([[-44 mm, 70.8 mm - souplesse], [-43 mm, 70.8 mm - souplesse], [-42 mm, 71.6 mm - souplesse], [-15.5 mm, 70.7 mm], [-15 mm, 70.7 mm], [-15 mm, 71.6 mm], [-42 mm, 71.6 mm], [-43 mm, 72.4 mm], [-44 mm, 72.4 mm]])
+    bec = polygon([[-15.5 mm, 70.2 mm], [-7 mm, 64.5 mm], [-6.5 mm, 64.8 mm], [-14.5 mm, 75 mm], [-15.5 mm, 75 mm]])
+    contour = pied + lame + bec
+  }
+  corps = extrude(profil, 5 mm)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Face posée sur le plateau de l'imprimante.
+  frame print_bed = place(corps.top, at: [0, 0])
+}

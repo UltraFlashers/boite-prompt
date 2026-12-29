@@ -1,0 +1,51 @@
+partdown 3
+part "Tête" {
+  material "PLA"
+  color "#ffc433"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param largeur = 124 mm in 122..140 mm "Largeur"
+  param profondeur = 100 mm in 100..120 mm "Profondeur"
+  param hauteur = 100 mm in 100..115 mm "Hauteur"
+  // La boîte, posée sur sa base.
+  sketch plan on xy { contour = rect(largeur, profondeur, corner: 10 mm) }
+  boite = extrude(plan, hauteur)
+  pied = chamfer(edges(boite.bottom, boite.sides), 2.4 mm)
+  // L'intérieur, ouvert en haut.
+  sketch plan_vide on xy(hauteur) { vide = rect(largeur - 4.8 mm, profondeur - 4.4 mm, center: [0, -0.2 mm], corner: 7.6 mm) }
+  vide = cut(plan_vide, depth: hauteur - 2.4 mm)
+  // why: les grands arrondis du haut évitent les supports à l'impression.
+  // La fenêtre du visage. Son bord bas arrête le visage quand il bascule.
+  // why: les coins du bas restent peu arrondis, sinon le visage bute trop tôt.
+  sketch plan_fenetre on xz(profondeur / 2) { fenetre = rect(100 mm, 77.5 mm, center: [0, 48.25 mm], corner: [4 mm, 4 mm, 25 mm, 25 mm]) }
+  fenetre = cut(plan_fenetre, depth: 2.4 mm)
+  // Deux blocs qui portent les vis servant de charnière.
+  sketch plan_blocs on xy(2 mm) { blocs = (rect(10 mm, 13 mm, center: [55.5 mm, -42.5 mm]) + rect(10 mm, 13 mm, center: [-55.5 mm, -42.5 mm])) & rect(largeur - 2 mm, profondeur - 2 mm, corner: 9 mm) }
+  blocs = extrude(plan_blocs, 20 mm)
+  sketch plan_pivots on yz { trou = circle(d: 4.4 mm, center: [-42 mm, 14 mm]) }
+  pivots = cut(plan_pivots)
+  sketch plan_tete_d on yz(62 mm) { rond = circle(d: 8.4 mm, center: [-42 mm, 14 mm]) }
+  tete_droite = cut(plan_tete_d, depth: 4 mm)
+  sketch plan_tete_g on yz(-58 mm) { rond = circle(d: 8.4 mm, center: [-42 mm, 14 mm]) }
+  tete_gauche = cut(plan_tete_g, depth: 4 mm)
+  // Le cadre où se glisse le pouce, le cerveau ou le coffre, sans colle.
+  // why: 0.3 mm de jeu de chaque côté, et assez haut pour que l'objet tienne debout.
+  sketch plan_cadre on xy(2 mm) { cadre = rect(43.6 mm, 18.6 mm, center: [-4.5 mm, -13 mm], corner: 1.5 mm) - rect(39.6 mm, 14.6 mm, center: [-4.5 mm, -13 mm]) }
+  cadre = extrude(plan_cadre, 7.4 mm)
+  // Un muret garde les pièces de la tirelire au fond.
+  // why: sans lui, elles pousseraient sur le visage et son loquet.
+  sketch plan_muret on xy(2 mm) { muret = rect(largeur - 3 mm, 2 mm, center: [0, -1 mm]) }
+  muret = extrude(plan_muret, 33 mm)
+  // Un renfort de chaque côté pour visser la casquette, percé à 3.3 mm pour tarauder en M4.
+  sketch profil_renfort on xz(-6 mm) { renforts = polygon([[60 mm, 85 mm], [60 mm, 100 mm], [53.6 mm, 100 mm], [53.6 mm, 91.4 mm]]) + polygon([[-60 mm, 85 mm], [-60 mm, 100 mm], [-53.6 mm, 100 mm], [-53.6 mm, 91.4 mm]]) }
+  renforts = extrude(profil_renfort, 12 mm)
+  sketch plan_vis on yz { trou = circle(d: 3.3 mm, center: [0, 97 mm]) }
+  vis_casquette = cut(plan_vis)
+  // why: deux taquets arrêtent le visage quand on le pousse pour le claquer.
+  sketch profil_taquets on xz(40.4 mm) { taquets = polygon([[60 mm, 46 mm], [60 mm, 64 mm], [47.3 mm, 64 mm], [47.3 mm, 58.7 mm]]) + polygon([[-60 mm, 46 mm], [-60 mm, 64 mm], [-47.3 mm, 64 mm], [-47.3 mm, 58.7 mm]]) }
+  taquets = extrude(profil_taquets, 3.8 mm)
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Face posée sur le plateau de l'imprimante.
+  frame print_bed = place(boite.bottom, at: [0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Palonnier du servo" {
+  material "PA12"
+  color "#f4f1ea"
+  bought
+  designation ""
+  // Le bras simple fourni avec le SG90 : il retient la languette du visage.
+  sketch plan on xy(77.2 mm) { bras = slot(from: [-24 mm, -19 mm], to: [-39 mm, -19 mm], width: 7 mm, end_width: 4 mm) }
+  bras = extrude(plan, 3.7 mm, down: true)
+  frame arbre = place(origin: [-24 mm, -19 mm, 77.3 mm], z: [0, 0, 1])
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

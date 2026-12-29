@@ -1,0 +1,16 @@
+partdown 3
+part "Vis de casquette" {
+  material "304 stainless"
+  color "#c9ccd1"
+  bought
+  designation "Vis M4 x 10 mm, tête bombée"
+  // La tige part de l'origine, la tête est au-dessus.
+  sketch plan on xy { tige = circle(d: 3.9 mm) }
+  tige = extrude(plan, 10 mm, down: true)
+  sketch plan_tete on xy { rond = circle(d: 7.6 mm) }
+  tete = extrude(plan_tete, 2.2 mm)
+  bombe = fillet(edges(tete.top, tete.sides), 1.2 mm)
+  sketch plan_empreinte on tete.top { six = ngon(6, across: 2.5 mm) }
+  empreinte = cut(plan_empreinte, depth: 1.3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

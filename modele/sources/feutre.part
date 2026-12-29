@@ -1,0 +1,11 @@
+partdown 3
+part "Bande de feutre" {
+  material "Feutre" (density: 200 kg/m3)
+  color "#46337f"
+  bought
+  designation "Feutre adhésif 1 mm, bande de 90 x 15 mm"
+  // Elle protège l'écran et freine le téléphone.
+  sketch plan on xy(128 mm) { bande = rect(90 mm, 15 mm, corner: 3 mm) }
+  bande = extrude(plan, 1 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

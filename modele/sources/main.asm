@@ -1,0 +1,63 @@
+partdown 3
+assembly "Boîte Prompt" {
+  use coque = part("coque.part")
+  use visage = part("visage.part")
+  use sourire = part("sourire.part")
+  use languette = part("languette.part")
+  use pouce = part("pouce.part")
+  use cerveau = part("cerveau.part")
+  use coffre = part("coffre.part")
+  use tresor = part("tresor.part")
+  use casquette = part("casquette.part")
+  use visiere = part("visiere.part")
+  use badge = part("badge.part")
+  use servo = part("servo.part")
+  use palonnier = part("palonnier.part")
+  use carte = part("carte.part")
+  use capteur = part("capteur.part")
+  use telephone = part("telephone.part")
+  use vis_pivots = part("vis_pivot.part", copies: 2)
+  use vis_cotes = part("vis_casquette.part", copies: 2)
+  use feutres = part("feutre.part", copies: 2)
+
+  joint pose_coque = fixed(world, coque.base, same_way: true)
+  joint pose_pouce = fixed(world, pouce.base, same_way: true)
+  // Les deux autres objets attendent à côté. Ils prennent la place du pouce.
+  frame place_cerveau = place(origin: [-107 mm, 0, -2.4 mm], z: [0, 0, 1])
+  frame place_coffre = place(origin: [-158 mm, 0, -2.4 mm], z: [0, 0, 1])
+  joint pose_cerveau = fixed(place_cerveau, cerveau.base, same_way: true)
+  joint pose_coffre = fixed(place_coffre, coffre.base, same_way: true)
+  joint pose_tresor = fixed(place_coffre, tresor.base, same_way: true)
+  joint pose_casquette = fixed(world, casquette.base, same_way: true)
+  joint pose_visiere = fixed(world, visiere.base, same_way: true)
+  joint pose_badge = fixed(casquette.appui_badge, badge.base, same_way: true)
+  joint pose_servo = fixed(world, servo.base, same_way: true)
+  joint pose_carte = fixed(world, carte.base, same_way: true)
+  joint pose_capteur = fixed(world, capteur.base, same_way: true)
+  joint pose_telephone = fixed(world, telephone.base, same_way: true)
+
+  // Le visage tourne autour de deux vis. Le bas de la fenêtre l'arrête vers 70 degrés.
+  frame charniere = place(origin: [0, -42 mm, 14 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint bascule = revolute(charniere, visage.pivot, same_way: true, limit: 0..68 deg, at: 0 deg)
+  joint pose_sourire = fixed(visage.base, sourire.base, same_way: true)
+  joint pose_languette = fixed(visage.base, languette.base, same_way: true)
+  // Le servo écarte son palonnier et libère la languette. Refermé, il la laisse claquer dessous.
+  joint loquet = revolute(servo.arbre, palonnier.arbre, same_way: true, limit: 0..65 deg, at: 0 deg)
+  pose ferme = [bascule: 0 deg, loquet: 0 deg]
+  pose ouvert = [bascule: 68 deg, loquet: 65 deg]
+
+  frame pivot_d = place(origin: [58 mm, -42 mm, 14 mm], z: [1, 0, 0])
+  frame pivot_g = place(origin: [-58 mm, -42 mm, 14 mm], z: [-1, 0, 0])
+  joint pose_pivot_d = fixed(pivot_d, vis_pivots[0].base, same_way: true)
+  joint pose_pivot_g = fixed(pivot_g, vis_pivots[1].base, same_way: true)
+  frame cote_d = place(origin: [65 mm, 0, 97 mm], z: [1, 0, 0])
+  frame cote_g = place(origin: [-65 mm, 0, 97 mm], z: [-1, 0, 0])
+  joint pose_cote_d = fixed(cote_d, vis_cotes[0].base, same_way: true)
+  joint pose_cote_g = fixed(cote_g, vis_cotes[1].base, same_way: true)
+  frame bande_a = place(origin: [0, -24 mm, 0], z: [0, 0, 1])
+  frame bande_b = place(origin: [0, 24 mm, 0], z: [0, 0, 1])
+  joint pose_feutre_a = fixed(bande_a, feutres[0].base, same_way: true)
+  joint pose_feutre_b = fixed(bande_b, feutres[1].base, same_way: true)
+  fit vis_pivot_serrees = threaded(vis_pivots, visage)
+  fit vis_cote_serrees = threaded(vis_cotes, coque)
+}

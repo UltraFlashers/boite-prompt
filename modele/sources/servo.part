@@ -1,0 +1,18 @@
+partdown 3
+part "Servomoteur SG90" {
+  material "ABS"
+  color "#2f6fd0"
+  bought
+  designation "SG90, 9 g"
+  mass 9 g
+  // rough: cotes d'un SG90 courant, axe vers le bas.
+  sketch corps_plan on xy(81.3 mm) { boite = rect(22.8 mm, 12.2 mm, center: [-18.5 mm, -19 mm]) }
+  corps = extrude(corps_plan, 22.7 mm)
+  sketch pattes_plan on xy(88 mm) { pattes = rect(32.2 mm, 12.2 mm, center: [-18.5 mm, -19 mm]) - circle(d: 2 mm, center: [-32.6 mm, -19 mm]) - circle(d: 2 mm, center: [-4.4 mm, -19 mm]) }
+  pattes = extrude(pattes_plan, 2.5 mm)
+  sketch axe_plan on xy(81.3 mm) { axe = circle(d: 11.6 mm, center: [-24 mm, -19 mm]) }
+  axe = extrude(axe_plan, 4 mm, down: true)
+  frame arbre = place(origin: [-24 mm, -19 mm, 77.3 mm], z: [0, 0, 1])
+  // Tous les repères se confondent : chaque pièce est dessinée à sa place.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
