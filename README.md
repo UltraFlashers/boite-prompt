@@ -108,3 +108,7 @@ Pour refermer, pousse le haut du visage jusqu'au clic. **N'appuie pas sur le vis
 Un message dure 6 s. Un bit à 1 est blanc puis noir, un bit à 0 est noir puis blanc.
 
 Le code attendu est la constante `CODE_ATTENDU` du programme. Il est public, comme la vidéo : c'est une tirelire amusante, pas un coffre-fort.
+
+## Licence
+
+[MIT](LICENSE) : tu peux fabriquer, modifier et partager cette boîte, en gardant la mention de licence.
