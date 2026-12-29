@@ -28,7 +28,7 @@ const uint8_t CODE_ATTENDU = 0x4C;    // code contenu dans la video de test
 const float   CONTRASTE_MIN = 20;     // ecart blanc/noir minimal, en points bruts
 const int     PIN_SERVO = 16;
 const int     ANGLE_FERME = 90;       // a regler sur ta boite
-const int     ANGLE_OUVERT = 155;     // si le servo part du mauvais cote : 25
+const int     ANGLE_OUVERT = 25;      // si le servo part du mauvais cote : 155
 const uint32_t DUREE_OUVERT = 3000;   // ms : le temps que le visage tombe
 
 // ---------- Format du message ----------

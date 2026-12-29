@@ -6,7 +6,7 @@ Elle sert aussi de tirelire : les pièces et les billets pliés en quatre entren
 
 ![La boîte Prompt fermée, puis ouverte](images/prompt.png)
 
-> **État du projet :** prototype. La lecture du code et le mécanisme ont été vérifiés en simulation seulement. Le programme n'a pas encore été compilé ni essayé sur une vraie carte, et la boîte n'a pas encore été montée.
+> **État du projet :** prototype. La lecture du code et le mécanisme ont été vérifiés en simulation seulement. Le programme tourne sur une vraie carte et le sens du servo y a été réglé. La lecture du code et l'ouverture de la boîte montée restent à confirmer en vrai.
 
 > ⚠️ **Photosensibilité :** les vidéos de test clignotent en noir et blanc, jusqu'à 2,5 fois par seconde. Ne les regarde pas si tu y es sensible.
 
@@ -93,7 +93,7 @@ Mesure tes deux cartes avant d'imprimer la casquette : ses logements sont prévu
 8. Installe la bibliothèque `ESP32Servo`, téléverse `BoitePrompt.ino`, puis visse le bras du servo en position fermée.
 9. Visse la casquette avec les 2 vis M4 × 10 et colle les feutres, sans couvrir le trou de lumière.
 
-Dans le moniteur série, `o` ouvre le loquet et `f` le ferme. Si le servo part du mauvais côté, remplace `ANGLE_OUVERT = 155` par `25`.
+Dans le moniteur série, `o` ouvre le loquet et `f` le ferme. Si le servo part du mauvais côté, remplace `ANGLE_OUVERT = 25` par `155`.
 
 Pour refermer, pousse le haut du visage jusqu'au clic. **N'appuie pas sur le visage ouvert** : en simulation, la charnière casse vers 1,7 kg.
 
